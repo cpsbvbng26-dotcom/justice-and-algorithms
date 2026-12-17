@@ -1,0 +1,298 @@
+This is SBCL 2.6.11, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7+ (a development snapshot based on ACL2 Version 8.7) +
+ +   built December 17, 2026  13:56:45.                                 +
+ +   (Git commit hash: bc7a8b2c1cd54eaec5e833bdde89013e67d77fd0)        +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM
+  .
+  "acl2/.build/acl2-src/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !> "ACL2"
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM NOBILITY-NO-ENTAILMENT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ NOBILITY-NO-ENTAILMENT
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM NOBILITY-WITH-BRIDGE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ NOBILITY-WITH-BRIDGE
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM FRAGMENTARIAN-CONSISTENT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ FRAGMENTARIAN-CONSISTENT
+ACL2 !>
+Since SOVEREIGN is non-recursive, its admission is trivial.  We observe
+that the type of SOVEREIGN is described by the theorem 
+(OR (EQUAL (SOVEREIGN DOMINATES) T) (EQUAL (SOVEREIGN DOMINATES) NIL)).
+
+Summary
+Form:  ( DEFUN SOVEREIGN ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ SOVEREIGN
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM SOVEREIGN-NOT-DOMINATING ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION SOVEREIGN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  17
+ SOVEREIGN-NOT-DOMINATING
+ACL2 !>
+To verify that the encapsulated event correctly extends the current
+theory we will evaluate it.  The theory thus constructed is only ephemeral.
+
+Encapsulated Event:
+
+
+ACL2 !>>(LOCAL (DEFUN SPECIAL-CASE (X Y)
+                 (DECLARE (IGNORE X Y))
+                 NIL))
+
+Since SPECIAL-CASE is non-recursive, its admission is trivial.  We
+observe that the type of SPECIAL-CASE is described by the theorem 
+(EQUAL (SPECIAL-CASE X Y) NIL).  
+
+Summary
+Form:  ( DEFUN SPECIAL-CASE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SPECIAL-CASE
+
+End of Encapsulated Event.
+
+Having verified that the encapsulated event validates the signatures
+of the ENCAPSULATE event, we discard the ephemeral theory and extend
+the original theory as directed by the signatures and the non-LOCAL
+events.
+
+
+Summary
+Form:  ( ENCAPSULATE (((SPECIAL-CASE * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ SPECIAL-CASE
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM SPECIAL-CASE-TRANSITIVE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ SPECIAL-CASE-TRANSITIVE
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM INCOMPATIBLE-CRITERIA ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ INCOMPATIBLE-CRITERIA
+ACL2 !>
+To verify that the four encapsulated events correctly extend the current
+theory we will evaluate them.  The theory thus constructed is only
+ephemeral.
+
+Encapsulated Events:
+
+
+ACL2 !>>(LOCAL (DEFUN FMAP (X) X))
+
+Since FMAP is non-recursive, its admission is trivial.  We observe
+that the type of FMAP is described by the theorem (EQUAL (FMAP X) X).
+
+Summary
+Form:  ( DEFUN FMAP ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FMAP
+
+
+ACL2 !>>(LOCAL (DEFUN DIST (X Y)
+                 (DECLARE (IGNORE X Y))
+                 0))
+
+Since DIST is non-recursive, its admission is trivial.  We observe
+that the type of DIST is described by the theorem (EQUAL (DIST X Y) 0).
+
+Summary
+Form:  ( DEFUN DIST ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DIST
+
+
+ACL2 !>>(DEFTHM FMAP-NATP
+          (IMPLIES (NATP X) (NATP (FMAP X)))
+          :RULE-CLASSES NIL)
+
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM FMAP-NATP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION FMAP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FMAP-NATP
+
+
+ACL2 !>>(DEFTHM DIST-NATP
+          (IMPLIES (AND (NATP X) (NATP Y))
+                   (NATP (DIST X Y)))
+          :RULE-CLASSES NIL)
+
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM DIST-NATP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION DIST))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DIST-NATP
+
+End of Encapsulated Events.
+
+Having verified that the encapsulated events validate the signatures
+of the ENCAPSULATE event, we discard the ephemeral theory and extend
+the original theory as directed by the signatures and the non-LOCAL
+events.
+
+The following constraint is associated with both of the functions FMAP
+and DIST:
+
+(AND (IMPLIES (NATP X) (NATP (FMAP X)))
+     (IMPLIES (AND (NATP X) (NATP Y))
+              (NATP (DIST X Y))))
+
+Summary
+Form:  ( ENCAPSULATE (((FMAP * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ (FMAP DIST)
+ACL2 !>Goal'
+
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM FIXED-POINT-UNIQUE-CORE ...)
+Rules: ((:DEFINITION NATP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  201
+ FIXED-POINT-UNIQUE-CORE
+ACL2 !>
+Since ERRATA-WARN is non-recursive, its admission is trivial.  We observe
+that the type of ERRATA-WARN is described by the theorem 
+(OR (EQUAL (ERRATA-WARN PRESENT) T) (EQUAL (ERRATA-WARN PRESENT) NIL)).
+
+Summary
+Form:  ( DEFUN ERRATA-WARN ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ ERRATA-WARN
+ACL2 !>Goal'
+
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM ERRATA-WARN-IFF-ABSENT ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION ERRATA-WARN)
+        (:DEFINITION IFF)
+        (:EXECUTABLE-COUNTERPART NOT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  38
+ ERRATA-WARN-IFF-ABSENT
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM ERRATA-NO-WARN-IFF-PRESENT ...)
+Rules: ((:DEFINITION IFF)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  22
+ ERRATA-NO-WARN-IFF-PRESENT
+ACL2 !>
+Since SAME-ID is non-recursive, its admission is trivial.  We observe
+that the type of SAME-ID is described by the theorem 
+(OR (EQUAL (SAME-ID A B) T) (EQUAL (SAME-ID A B) NIL)).  We used primitive
+type reasoning.
+
+Summary
+Form:  ( DEFUN SAME-ID ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ SAME-ID
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM IDENTIFIER-MATCH-IFF-EQUAL ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION SAME-ID)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  20
+ IDENTIFIER-MATCH-IFF-EQUAL
+ACL2 !>
+Since RESOLVE-PIN is non-recursive, its admission is trivial.  We observe
+that the type of RESOLVE-PIN is described by the theorem 
+(ACL2-NUMBERP (RESOLVE-PIN PIN)).  We used primitive type reasoning.
+
+Summary
+Form:  ( DEFUN RESOLVE-PIN ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ RESOLVE-PIN
+ACL2 !>Goal'
+
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM PIN-DETERMINISM ...)
+Rules: ((:DEFINITION RESOLVE-PIN)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  38
+ PIN-DETERMINISM
+ACL2 !>
+Q.E.D.
+
+Summary
+Form:  ( DEFTHM SOPHAXIS-PUBLISHED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ SOPHAXIS-PUBLISHED
+ACL2 !>Bye.

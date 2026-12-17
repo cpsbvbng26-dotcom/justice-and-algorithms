@@ -1,0 +1,111 @@
+% Core re-formalised in PVS (free, SRI International).
+% Philosophy / software-specification skeletons only: definitions and
+% premises to implications, counter-models and consistency.
+% No normative, empirical or historical claim itself is proved.
+
+core: THEORY
+BEGIN
+
+  % 1. Nobility: function + necessity do not, without a bridge premise,
+  %    entail an obligation.  Counter-model: TRUE, TRUE, FALSE.
+  nobility_no_entailment: THEOREM
+    NOT (FORALL (f, n, o: bool): f AND n IMPLIES o)
+  %|- nobility_no_entailment: PROOF
+  %|- (then (prop) (inst -1 "TRUE" "TRUE" "FALSE") (prop))
+  %|- QED
+
+  % 2. With an explicit bridge premise the implication goes through.
+  nobility_with_bridge: THEOREM
+    FORALL (f, n, b, o: bool):
+      (f AND n AND b IMPLIES o) IMPLIES (f IMPLIES n IMPLIES b IMPLIES o)
+  %|- nobility_with_bridge: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 3. Fragmentarian: autonomy without narrative integration is consistent.
+  fragmentarian_consistent: THEOREM
+    EXISTS (a, i: bool): a AND NOT i
+  %|- fragmentarian_consistent: PROOF
+  %|- (then (inst 1 "TRUE" "FALSE") (prop))
+  %|- QED
+
+  % 4. Sovereignty defined as non-domination.
+  sovereign(d: bool): bool = NOT d
+  sovereign_not_dominating: THEOREM
+    FORALL (d: bool): sovereign(d) IMPLIES NOT d
+  %|- sovereign_not_dominating: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 5. Special-case relation is transitive (given transitivity).
+  R: VAR [nat, nat -> bool]
+  a, b, c: VAR nat
+  special_case_transitive: THEOREM
+      R(a, b) AND R(b, c) AND
+      (FORALL (x, y, z: nat): R(x, y) AND R(y, z) IMPLIES R(x, z))
+      IMPLIES R(a, c)
+  %|- special_case_transitive: PROOF
+  %|- (then (skeep) (inst -3 "a" "b" "c") (prop))
+  %|- QED
+
+  % 6. Incompatible fairness criteria cannot all be satisfied:
+  %    if c0 excludes c1, the conjunction of all three fails.
+  incompatible_criteria: THEOREM
+    FORALL (c0, c1, c2: bool):
+      (c0 IMPLIES NOT c1) IMPLIES NOT (c0 AND c1 AND c2)
+  %|- incompatible_criteria: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 7. Contraction fixed-point uniqueness, logical core: two fixed
+  %    points of a map with the stated separation property agree.
+  fixed_point_unique_core: THEOREM
+    FORALL (d: [nat, nat -> nat], f: [nat -> nat], x, y: nat):
+      f(x) = x AND f(y) = y AND
+      (x /= y IMPLIES d(f(x), f(y)) < d(x, y))
+      IMPLIES x = y
+  %|- fixed_point_unique_core: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 8. Errata audit: warning iff a cited item is absent.
+  warn(present: bool): bool = NOT present
+  errata_warn_iff_absent: THEOREM
+    FORALL (present: bool): warn(present) IFF NOT present
+  %|- errata_warn_iff_absent: PROOF
+  %|- (grind)
+  %|- QED
+
+  errata_no_warn_iff_present: THEOREM
+    FORALL (present: bool): NOT warn(present) IFF present
+  %|- errata_no_warn_iff_present: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 9. Identifier match is exactly identifier equality.
+  same_id(a, b: nat): bool = (a = b)
+  identifier_match_iff_equal: THEOREM
+    FORALL (a, b: nat): same_id(a, b) IFF a = b
+  %|- identifier_match_iff_equal: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 10. Pin determinism: equal pins resolve to equal commits.
+  resolve(pin: nat): nat = pin * 7919
+  pin_determinism: THEOREM
+    FORALL (p1, p2: nat): p1 = p2 IMPLIES resolve(p1) = resolve(p2)
+  %|- pin_determinism: PROOF
+  %|- (grind)
+  %|- QED
+
+  % 11. Sophaxis overlay: a compliant published record has
+  %     DOI, ORCID and moderation.
+  sophaxis_published: THEOREM
+    FORALL (published, doi, orcid, moderated: bool):
+      ((NOT published OR (doi AND orcid AND moderated)) AND published)
+      IMPLIES (doi AND orcid AND moderated)
+  %|- sophaxis_published: PROOF
+  %|- (grind)
+  %|- QED
+
+END core

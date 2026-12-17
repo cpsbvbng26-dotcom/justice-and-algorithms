@@ -1,0 +1,18 @@
+Metamath - Version 0.200.pre 17-Aug-2026      Type HELP for help, EXIT to exit.
+MM> Reading source file "core.mm"... 4702 bytes
+Reading included file "set.mm"... 52319057 bytes
+52323794 bytes were read into the source buffer.
+The source has 257686 statements; 3094 are $a and 48646 are $p.
+No errors were found.  However, proofs were not checked.  Type VERIFY PROOF *
+if you want to check them.
+MM> nobility-noent nobility-bridge 
+MM> fragmentarian-consistent 
+MM> sovereign-not-dominating 
+MM> special-case-transitive 
+MM> incompatible-criteria 
+MM> fixed-point-unique-core 
+MM> errata-warn-iff-absent errata-no-warn-iff-present 
+MM> identifier-match-iff-equal 
+MM> pin-determinism 
+MM> sophaxis-published 
+MM> 

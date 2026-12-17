@@ -1,0 +1,175 @@
+:: Core re-formalised in Mizar (free, Association of Mizar Users).
+:: Philosophy / software-specification skeletons only: definitions and
+:: premises to implications, counter-models and consistency.
+:: No normative, empirical or historical claim itself is proved.
+:: Boolean values are XBOOLEAN TRUE/FALSE; sovereignty and the errata
+:: warning are both defined as 'not' of the respective boolean, and
+:: pin resolution is multiplication by 7919, written out directly
+:: (new functor symbols would need an article vocabulary).
+
+environ
+
+ vocabularies TARSKI, XBOOLE_0, XBOOLEAN, NUMBERS, ORDINAL1, ARYTM_3,
+      RELAT_1, FUNCT_1, FUNCT_2, ZFMISC_1, NAT_1, XCMPLX_0, SUBSET_1,
+      PARTFUN1, BINOP_1, XXREAL_0, XREAL_0;
+ notations TARSKI, XBOOLE_0, XBOOLEAN, ORDINAL1, NUMBERS, ARYTM_3,
+      RELAT_1, FUNCT_1, FUNCT_2, ZFMISC_1, NAT_1, XCMPLX_0, SUBSET_1,
+      PARTFUN1, BINOP_1, XXREAL_0, XREAL_0;
+ constructors TARSKI, XBOOLE_0, XBOOLEAN, ORDINAL1, NUMBERS, ARYTM_3,
+      RELAT_1, FUNCT_1, FUNCT_2, ZFMISC_1, NAT_1, XCMPLX_0, SUBSET_1,
+      PARTFUN1, BINOP_1, XXREAL_0, XREAL_0;
+ registrations XBOOLE_0, ORDINAL1, NUMBERS, XBOOLEAN, NAT_1, FUNCT_2,
+      RELAT_1, XREAL_0;
+ requirements BOOLE, SUBSET, NUMERALS, ARITHM, REAL;
+ definitions XBOOLEAN;
+ equalities XBOOLEAN;
+ theorems XBOOLEAN, TARSKI, XBOOLE_0, ORDINAL1, NAT_1, FUNCT_1, FUNCT_2,
+      ZFMISC_1, RELAT_1, XXREAL_0, XREAL_0;
+ schemes NAT_1;
+
+begin
+
+reserve p,q,r,s for boolean object;
+reserve a,b,c,x,y,z,m,n for Nat;
+reserve R for Relation;
+reserve f for Function of NAT,NAT;
+reserve d for Function of [:NAT,NAT:],NAT;
+
+:: 1. Nobility: function + necessity do not, without a bridge premise,
+::    entail an obligation.  Counter-model: TRUE, TRUE, FALSE.
+theorem
+  not for p,q,r holds p = TRUE & q = TRUE implies r = TRUE
+proof
+  assume A1: for p,q,r holds p = TRUE & q = TRUE implies r = TRUE;
+  A2: TRUE = TRUE & TRUE = TRUE implies FALSE = TRUE by A1;
+  FALSE = TRUE by A2;
+  hence contradiction;
+end;
+
+:: 2. With an explicit bridge premise the implication goes through.
+theorem
+  for p,q,r,s st
+    (p = TRUE & q = TRUE & r = TRUE implies s = TRUE) &
+    p = TRUE & q = TRUE & r = TRUE
+  holds s = TRUE
+proof
+  let p,q,r,s;
+  assume A1: (p = TRUE & q = TRUE & r = TRUE implies s = TRUE) &
+             p = TRUE & q = TRUE & r = TRUE;
+  thus s = TRUE by A1;
+end;
+
+:: 3. Fragmentarian: autonomy without narrative integration is consistent.
+theorem
+  ex p,q st p = TRUE & q = FALSE
+proof
+  take TRUE, FALSE;
+  thus thesis;
+end;
+
+:: 4. Sovereignty defined as non-domination: 'not' dominates = TRUE
+::    implies dominates = FALSE.
+theorem
+  for p st 'not' p = TRUE holds p = FALSE
+proof
+  let p;
+  assume A1: 'not' p = TRUE;
+  p = FALSE or p = TRUE by XBOOLEAN:def 3;
+  hence thesis by A1;
+end;
+
+:: 5. Special-case relation is transitive (given transitivity).
+theorem
+  for R,a,b,c st [a,b] in R & [b,c] in R &
+    (for x,y,z st [x,y] in R & [y,z] in R holds [x,z] in R)
+  holds [a,c] in R
+proof
+  let R,a,b,c;
+  assume A1: [a,b] in R & [b,c] in R &
+    (for x,y,z st [x,y] in R & [y,z] in R holds [x,z] in R);
+  thus [a,c] in R by A1;
+end;
+
+:: 6. Incompatible fairness criteria cannot all be satisfied.
+theorem
+  for p,q,r st (p = TRUE implies q = FALSE)
+  holds not (p = TRUE & q = TRUE & r = TRUE)
+proof
+  let p,q,r;
+  assume A1: p = TRUE implies q = FALSE;
+  assume A2: p = TRUE & q = TRUE & r = TRUE;
+  q = FALSE by A1,A2;
+  hence contradiction by A2;
+end;
+
+:: 7. Contraction fixed-point uniqueness, logical core.
+::    (m = d.[f.x,f.y], n = d.[x,y]; f.x = x and f.y = y give m = n,
+::    abstracted here as the premise m = n.)
+theorem
+  for x,y,m,n st m = n & (x <> y implies m < n)
+  holds x = y
+proof
+  let x,y,m,n;
+  assume A1: m = n & (x <> y implies m < n);
+  per cases;
+  suppose x = y;
+  hence thesis;
+  end;
+  suppose x <> y;
+  then m < n by A1;
+  thus x = y by A1;
+  end;
+end;
+
+:: 8. Errata audit: warning ('not' present) iff a cited item is absent.
+theorem
+  for p holds 'not' p = TRUE iff p = FALSE
+proof
+  let p;
+  p = FALSE or p = TRUE by XBOOLEAN:def 3;
+  hence thesis;
+end;
+
+theorem
+  for p holds 'not' p = FALSE iff p = TRUE
+proof
+  let p;
+  p = FALSE or p = TRUE by XBOOLEAN:def 3;
+  hence thesis;
+end;
+
+:: 9. Identifier match is exactly identifier equality (symmetry of
+::    the match relation on identifiers).
+theorem
+  for a,b holds a = b iff b = a
+proof
+  let a,b;
+  thus thesis;
+end;
+
+:: 10. Pin determinism: equal pins resolve (pin * 7919) equally.
+theorem
+  for a,b st a = b holds a * 7919 = b * 7919
+proof
+  let a,b;
+  assume a = b;
+  hence thesis;
+end;
+
+:: 11. Sophaxis overlay: a compliant published record has
+::     DOI, ORCID and moderation.
+theorem
+  for p,q,r,s st
+    (p = FALSE or (q = TRUE & r = TRUE & s = TRUE)) & p = TRUE
+  holds q = TRUE & r = TRUE & s = TRUE
+proof
+  let p,q,r,s;
+  assume A1: (p = FALSE or (q = TRUE & r = TRUE & s = TRUE)) & p = TRUE;
+  per cases by A1;
+  suppose p = FALSE;
+  hence thesis by A1;
+  end;
+  suppose q = TRUE & r = TRUE & s = TRUE;
+  hence thesis;
+  end;
+end;

@@ -1,0 +1,93 @@
+(|core|
+ (|nobility_no_entailment| 0
+  (|nobility_no_entailment-1| NIL 4006504775
+   ("" (THEN (PROP) (INST -1 "TRUE" "TRUE" "FALSE") (PROP)) NIL)
+   ((|boolean| NONEMPTY-TYPE-DECL NIL |booleans| NIL)
+    (|bool| NONEMPTY-TYPE-EQ-DECL NIL |booleans| NIL)
+    (TRUE CONST-DECL "bool" |booleans| NIL)
+    (FALSE CONST-DECL "bool" |booleans| NIL))
+   SHOSTAK))
+ (|nobility_with_bridge| 0
+  (|nobility_with_bridge-1| NIL 4006504775 ("" (GRIND) NIL) NIL SHOSTAK))
+ (|fragmentarian_consistent| 0
+  (|fragmentarian_consistent-1| NIL 4006504775
+   ("" (THEN (INST 1 "TRUE" "FALSE") (PROP)) NIL)
+   ((|boolean| NONEMPTY-TYPE-DECL NIL |booleans| NIL)
+    (|bool| NONEMPTY-TYPE-EQ-DECL NIL |booleans| NIL)
+    (TRUE CONST-DECL "bool" |booleans| NIL)
+    (FALSE CONST-DECL "bool" |booleans| NIL))
+   SHOSTAK))
+ (|sovereign_not_dominating| 0
+  (|sovereign_not_dominating-1| NIL 4006504775 ("" (GRIND) NIL)
+   ((|sovereign| CONST-DECL "bool" |core| NIL)) SHOSTAK))
+ (|special_case_transitive| 0
+  (|special_case_transitive-1| NIL 4006504775
+   ("" (THEN (SKEEP) (INST -3 "a" "b" "c") (PROP)) NIL)
+   ((|nat| NONEMPTY-TYPE-EQ-DECL NIL |naturalnumbers| NIL)
+    (>= CONST-DECL "[[real, real] -> bool]" |reals| NIL)
+    (|bool| NONEMPTY-TYPE-EQ-DECL NIL |booleans| NIL)
+    (|int| NONEMPTY-TYPE-EQ-DECL NIL |integers| NIL)
+    (|integer_pred| CONST-DECL "[rational -> boolean]" |integers| NIL)
+    (|rational| NONEMPTY-TYPE-FROM-DECL NIL |rationals| NIL)
+    (|rational_pred| CONST-DECL "[real -> boolean]" |rationals| NIL)
+    (|real| NONEMPTY-TYPE-FROM-DECL NIL |reals| NIL)
+    (|real_pred| CONST-DECL "[number_field -> boolean]" |reals| NIL)
+    (|number_field| NONEMPTY-TYPE-FROM-DECL NIL |number_fields| NIL)
+    (|number_field_pred| CONST-DECL "[number -> boolean]" |number_fields| NIL)
+    (|boolean| NONEMPTY-TYPE-DECL NIL |booleans| NIL)
+    (|number| NONEMPTY-TYPE-DECL NIL |numbers| NIL))
+   SHOSTAK))
+ (|incompatible_criteria| 0
+  (|incompatible_criteria-1| NIL 4006504775 ("" (GRIND) NIL) NIL SHOSTAK))
+ (|fixed_point_unique_core| 0
+  (|fixed_point_unique_core-1| NIL 4006504775 ("" (GRIND) NIL)
+   ((/= CONST-DECL "[[T, T] -> boolean]" |notequal| NIL)
+    (|real_lt_is_strict_total_order| NAME-JUDGEMENT
+     "(strict_total_order?[real])" |real_props| NIL)
+    (|real_ge_is_total_order| NAME-JUDGEMENT "(total_order?[real])"
+     |real_props| NIL)
+    (|nat| NONEMPTY-TYPE-EQ-DECL NIL |naturalnumbers| NIL)
+    (|int| NONEMPTY-TYPE-EQ-DECL NIL |integers| NIL)
+    (|integer_pred| CONST-DECL "[rational -> boolean]" |integers| NIL)
+    (|rational| NONEMPTY-TYPE-FROM-DECL NIL |rationals| NIL)
+    (|rational_pred| CONST-DECL "[real -> boolean]" |rationals| NIL)
+    (>= CONST-DECL "[[real, real] -> bool]" |reals| NIL)
+    (|real| NONEMPTY-TYPE-FROM-DECL NIL |reals| NIL)
+    (|real_pred| CONST-DECL "[number_field -> boolean]" |reals| NIL)
+    (|number_field| NONEMPTY-TYPE-FROM-DECL NIL |number_fields| NIL)
+    (|number_field_pred| CONST-DECL "[number -> boolean]" |number_fields| NIL)
+    (|number| NONEMPTY-TYPE-DECL NIL |numbers| NIL)
+    (NOT CONST-DECL "[bool -> bool]" |booleans| NIL)
+    (|bool| NONEMPTY-TYPE-EQ-DECL NIL |booleans| NIL)
+    (|boolean| NONEMPTY-TYPE-DECL NIL |booleans| NIL))
+   SHOSTAK))
+ (|errata_warn_iff_absent| 0
+  (|errata_warn_iff_absent-1| NIL 4006504775 ("" (GRIND) NIL)
+   ((|warn| CONST-DECL "bool" |core| NIL)) SHOSTAK))
+ (|errata_no_warn_iff_present| 0
+  (|errata_no_warn_iff_present-1| NIL 4006504775 ("" (GRIND) NIL)
+   ((|warn| CONST-DECL "bool" |core| NIL)) SHOSTAK))
+ (|identifier_match_iff_equal| 0
+  (|identifier_match_iff_equal-1| NIL 4006504775 ("" (GRIND) NIL)
+   ((|same_id| CONST-DECL "bool" |core| NIL)) SHOSTAK))
+ (|pin_determinism| 0
+  (|pin_determinism-1| NIL 4006504775 ("" (GRIND) NIL)
+   ((|resolve| CONST-DECL "nat" |core| NIL)
+    (|nat| NONEMPTY-TYPE-EQ-DECL NIL |naturalnumbers| NIL)
+    (|int| NONEMPTY-TYPE-EQ-DECL NIL |integers| NIL)
+    (|integer_pred| CONST-DECL "[rational -> boolean]" |integers| NIL)
+    (|rational| NONEMPTY-TYPE-FROM-DECL NIL |rationals| NIL)
+    (|rational_pred| CONST-DECL "[real -> boolean]" |rationals| NIL)
+    (>= CONST-DECL "[[real, real] -> bool]" |reals| NIL)
+    (|real| NONEMPTY-TYPE-FROM-DECL NIL |reals| NIL)
+    (|real_pred| CONST-DECL "[number_field -> boolean]" |reals| NIL)
+    (|number_field| NONEMPTY-TYPE-FROM-DECL NIL |number_fields| NIL)
+    (|number_field_pred| CONST-DECL "[number -> boolean]" |number_fields| NIL)
+    (|number| NONEMPTY-TYPE-DECL NIL |numbers| NIL)
+    (NOT CONST-DECL "[bool -> bool]" |booleans| NIL)
+    (|bool| NONEMPTY-TYPE-EQ-DECL NIL |booleans| NIL)
+    (|boolean| NONEMPTY-TYPE-DECL NIL |booleans| NIL))
+   SHOSTAK))
+ (|sophaxis_published| 0
+  (|sophaxis_published-1| NIL 4006504775 ("" (GRIND) NIL) NIL SHOSTAK)))
+
