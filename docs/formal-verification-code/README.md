@@ -12,3 +12,5 @@ KLEE is symbolic execution and Hypothesis is property-based testing; neither
 is deductive proof. CBMC is bounded model checking.
 
 Tools in this copy: pvs, acl2, mizar, metamath, smt.
+
+The SMT Python checkers are not included in this copy because they require external packages (z3, cvc5) that this repository does not declare; core.smt2 is included.
