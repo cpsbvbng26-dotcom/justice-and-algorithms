@@ -1,4 +1,4 @@
-## Metamath
+# Metamath
 
 - 実施: 可。公式GitHub `metamath/metamath-exe`（無料）をgccで
   ソースビルドした。版表示は `Metamath - Version 0.200.pre 17-Aug-2026`。
