@@ -1,4 +1,4 @@
-## ACL2
+# ACL2
 
 - 実施: 可。conda-forgeのSBCL 2.6.11（micromamba経由、無料）で公式
   GitHub `acl2/acl2`（無料）をソースビルドした。版表示は
