@@ -22,7 +22,7 @@
 
 | ファイル | 何か |
 | --- | --- |
-| `*.html`（21 頁） | Markdown から `build.js` が一つずつ生成する頁です。CSS（`assets/style.css`）は各頁の `<style>` に入れてあり、別のファイルにしていません |
+| `*.html`（27 頁） | Markdown から `build.js` が一つずつ生成する頁です。CSS（`assets/style.css`）は各頁の `<style>` に入れてあり、別のファイルにしていません |
 | `assets/theme.js` | 配色の切り替えのスクリプトです |
 | `sitemap.xml` | 頁の一覧です |
 | `robots.txt` | `sitemap.xml` の所在を書いたものです |
