@@ -11,7 +11,7 @@
   `Mizar Ver. 8.1.12` で、データベース側は8.1.15向けMML 5.106.1517。
   この版差のもとでエラーなしを確認した点は明記しておく。
 - 成果物: `core.miz`、`mizf.log`。
-- 定理数: 12（核11項目＋errataの対偶形1）。`mizf core` で
+- 定理数: 12（errataの対偶形を含む）。`mizf core` で
   `Time of mizaring: 0:00`、エラー（`core.err`）なし。
 - 再実行: 64bitビルドした各実行ファイルをPATHに置き、
   `MIZFILES=<公式配布のshare> mizf core`。

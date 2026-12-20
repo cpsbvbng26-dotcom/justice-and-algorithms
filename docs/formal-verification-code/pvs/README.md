@@ -5,7 +5,7 @@
   `pvs --version` の表示は `PVS Version 8.1`。
 - 成果物: `core.pvs`（ProofLite形式で証明スクリプトを埋め込み）、
   `core.prf`、`core.summary`、`proveit.log`。
-- 定理数: 12（核11項目＋errataの対偶形1）。`proveit core.pvs` の結果は
+- 定理数: 12（errataの対偶形を含む）。`proveit core.pvs` の結果は
   `Theory totals: 12 formulas, 12 attempted, 12 succeeded`。
 - 再実行: PVS展開先を `$PVS` として `$PVS/proveit core.pvs`。
 - 符号化: 命題は `bool`、特殊例関係は `[nat, nat -> bool]`、不動点一意性は
